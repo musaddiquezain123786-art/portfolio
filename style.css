@@ -1,0 +1,405 @@
+/* =====================
+   GLOBAL RESET
+===================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* =====================
+   BODY
+===================== */
+body {
+    font-family: 'Times New Roman', Times, serif;
+    color: white;
+    background:
+        linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+        url("images/bg.jpg");
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+/* =====================
+   INTRO ANIMATION (2s)
+===================== */
+#intro {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle, #1a1a4f, #000);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 5000;
+    pointer-events: none;
+    animation: fadeIntro 0.8s ease forwards;
+    animation-delay: 2s;
+}
+
+.intro-text {
+    display: flex;
+    gap: 30px;
+    perspective: 800px;
+}
+
+.letter {
+    font-size: 140px;
+    font-weight: bold;
+    color: #a855f7;
+    animation: bounce3D 1.5s infinite;
+    transform-style: preserve-3d;
+    text-shadow: 0 10px 20px rgba(168,85,247,0.5);
+}
+
+.letter:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+@keyframes bounce3D {
+    0% { transform: translateY(0) rotateX(0deg); }
+    50% { transform: translateY(-40px) rotateX(25deg); }
+    100% { transform: translateY(0) rotateX(0deg); }
+}
+
+@keyframes fadeIntro {
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+/* =====================
+   NAVBAR
+===================== */
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 80px;
+    background: rgba(18,18,62,0.95);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 50px;
+    z-index: 6000;
+}
+
+/* Navbar Title Font */
+nav h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 22px;
+    letter-spacing: 3px;
+    color: #a855f7;
+    transition: text-shadow 0.3s ease;
+}
+
+nav h2:hover {
+    text-shadow: 0 0 12px rgba(168,85,247,0.8);
+}
+
+
+nav ul {
+    display: flex;
+    list-style: none;
+}
+
+nav li {
+    margin-left: 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    position: relative;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    background: #a855f7;
+    bottom: -6px;
+    left: 0;
+    transition: 0.3s;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* =====================
+   SECTIONS
+===================== */
+.section {
+    min-height: 100vh;
+    padding-top: 120px;
+    text-align: center;
+}
+
+/* =====================
+   HOME
+===================== */
+.center-home {
+    min-height: calc(100vh - 80px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 70px;
+    flex-wrap: wrap;
+}
+
+.home-img img {
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    border: 5px solid #a855f7;
+    object-fit: cover;
+    box-shadow: 0 0 30px rgba(168,85,247,0.4);
+}
+
+.home-text {
+    max-width: 500px;
+}
+
+.home-text h1 {
+    font-size: 44px;
+    margin-bottom: 10px;
+}
+
+.home-text h3 {
+    font-size: 24px;
+    margin-bottom: 25px;
+}
+
+.purple {
+    color: #a855f7;
+}
+
+.btn {
+    display: inline-block;
+    margin: 10px;
+    padding: 12px 25px;
+    background: #a855f7;
+    color: white;
+    border-radius: 30px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #9333ea;
+    transform: scale(1.05);
+}
+
+/* =====================
+   GRID
+===================== */
+.grid {
+    width: 80%;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+    gap: 30px;
+}
+
+/* =====================
+   SERVICES & PROJECT CARDS
+   (Same animation as Contact)
+===================== */
+.card {
+    background: rgba(255,255,255,0.1);
+    padding: 25px;
+    border-radius: 15px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-12px) scale(1.03);
+    background: rgba(168,85,247,0.18);
+    box-shadow: 0 15px 40px rgba(168,85,247,0.4);
+}
+
+.card:active {
+    transform: translateY(-4px) scale(0.98);
+    box-shadow: 0 8px 20px rgba(168,85,247,0.3);
+}
+
+.card img {
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    transition: transform 0.3s ease;
+}
+
+.card:hover img {
+    transform: scale(1.05);
+}
+
+/* Optional hint text */
+.card::after {
+    content: "Click to view";
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    font-size: 12px;
+    opacity: 0;
+    color: #ddd;
+    transition: 0.3s ease;
+}
+
+.card:hover::after {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* =====================
+   PROJECT MODAL
+===================== */
+.project-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 7000;
+}
+
+.project-modal.active {
+    display: flex;
+}
+
+.project-modal-content {
+    background: #12123e;
+    padding: 30px;
+    border-radius: 20px;
+    width: 80%;
+    max-width: 900px;
+    position: relative;
+}
+
+.project-modal-body {
+    display: flex;
+    gap: 30px;
+}
+
+.project-modal-body img {
+    width: 45%;
+    border-radius: 15px;
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* =====================
+   CONTACT SECTION
+===================== */
+.contact-grid {
+    width: 80%;
+    margin: 40px auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+    gap: 30px;
+}
+
+.contact-card {
+    background: rgba(255,255,255,0.1);
+    padding: 30px;
+    border-radius: 18px;
+    text-decoration: none;
+    color: white;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease;
+}
+
+.contact-card:hover {
+    transform: translateY(-12px) scale(1.03);
+    background: rgba(168,85,247,0.18);
+    box-shadow: 0 15px 40px rgba(168,85,247,0.4);
+}
+
+.contact-card i {
+    font-size: 40px;
+    color: #a855f7;
+    margin-bottom: 15px;
+    transition: transform 0.3s ease;
+}
+
+.contact-card:hover i {
+    transform: scale(1.2) rotate(-5deg);
+}
+
+.contact-card p {
+    margin-top: 8px;
+    font-size: 15px;
+    opacity: 0.9;
+}
+
+/* Tooltip */
+.contact-card::after {
+    content: "Click to open";
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    font-size: 12px;
+    opacity: 0;
+    color: #ddd;
+    transition: 0.3s ease;
+}
+
+.contact-card:hover::after {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* =====================
+   MOBILE
+===================== */
+@media (max-width: 768px) {
+    nav {
+        padding: 0 20px;
+    }
+
+    .center-home {
+        flex-direction: column;
+        text-align: center;
+        gap: 40px;
+    }
+
+    .home-img img {
+        width: 240px;
+        height: 240px;
+    }
+
+    .project-modal-body {
+        flex-direction: column;
+    }
+
+    .project-modal-body img {
+        width: 100%;
+    }
+}

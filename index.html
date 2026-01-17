@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musaddique Almel | Portfolio</title>
+
+    <!-- Google Font: Orbitron -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+
+    <!-- Your CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+    <!-- Typed.js -->
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+</head>
+<body>
+
+<!-- INTRO ANIMATION -->
+<div id="intro">
+    <div class="intro-text">
+        <span class="letter">M</span>
+        <span class="letter">A</span>
+    </div>
+</div>
+
+
+
+<!-- NAVBAR -->
+<nav>
+    <h2>M A</h2>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="section home">
+    <div class="home-content center-home">
+
+        <div class="home-img">
+            <img src="images/profile.jpg" alt="Musaddique Almel">
+        </div>
+
+        <div class="home-text">
+            <h1>Hi, I'm <span class="purple">Musaddique Almel</span></h1>
+            <h3>I am a <span id="element"></span></h3>
+
+            <div class="home-buttons">
+                <a href="#" class="btn">
+                    <i class="fa-brands fa-github"></i> GitHub
+                </a>
+                <a href="#" class="btn">
+                    <i class="fa-brands fa-linkedin"></i> LinkedIn
+                </a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section about">
+    <h1>About Me</h1>
+    <p>
+        Hi 👋 I'm <strong>Musaddique Almel</strong>, a passionate
+        <strong>Python Developer , Web Developer , java Developer</strong>.
+    </p>
+    <p>
+        Aspiring Data Analyst with a strong academic background in Computer Science and hands-on experience in data analysis, 
+Python, SQL, and machine learning. Completed an AI/ML & Data Science internship with practical exposure to data 
+preprocessing, exploratory data analysis (EDA), NLP, and model building. Skilled in transforming raw data into 
+actionable insights using Power BI, Tableau, and Excel. Highly motivated, detail-oriented, and eager to contribute to 
+data-driven decision-making.
+    </p>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="section services">
+    <h1>Services</h1>
+    <div class="grid">
+        <div class="card">Web Development</div>
+        <div class="card">Python Development</div>
+        <div class="card">AI Engineer</div>
+        <div class="card">Java Developer</div>
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="section projects">
+    <h1>Projects</h1>
+
+    <div class="grid">
+
+        <div class="card project-card" onclick="openProject(
+            'images/ml-project.jpg',
+            'ML Review Analyzer',
+            'A machine learning based sentiment analysis system that classifies reviews into positive, negative, or neutral categories.'
+        )">
+            <img src="images/ml-project.jpg">
+            <h3>ML Review Analyzer</h3>
+            <p>Sentiment Analysis System</p>
+        </div>
+
+        <div class="card project-card" onclick="openProject(
+            'images/warehouse-project.jpg',
+            'Warehouse Management System',
+            'A web-based inventory management system to track stock, suppliers, and product flow efficiently.'
+        )">
+            <img src="images/warehouse-project.jpg">
+            <h3>Warehouse Management System</h3>
+            <p>Inventory Web App</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section contact">
+    <h1>Contact</h1>
+
+    <div class="contact-grid">
+
+      <!-- EMAIL (OPENS GMAIL DIRECTLY) -->
+<a class="contact-card"
+   href="https://mail.google.com/mail/?view=cm&fs=1&to=musaddiquezain123786@gmail.com"
+   target="_blank"
+   rel="noopener noreferrer">
+    <i class="fa-solid fa-envelope"></i>
+    <h3>Email</h3>
+    <p>musaddiquezain123786@gmail.com</p>
+</a>
+
+
+        <!-- GITHUB -->
+        <a class="contact-card"
+           href="https://github.com/yourusername"
+           target="_blank"
+           rel="noopener noreferrer">
+            <i class="fa-brands fa-github"></i>
+            <h3>GitHub</h3>
+            <p>github.com/yourusername</p>
+        </a>
+
+        <!-- LINKEDIN -->
+        <a class="contact-card"
+           href="https://linkedin.com/in/musaddiquealmel"
+           target="_blank"
+           rel="noopener noreferrer">
+            <i class="fa-brands fa-linkedin"></i>
+            <h3>LinkedIn</h3>
+            <p>linkedin.com/in/musaddiquealmel</p>
+        </a>
+
+    </div>
+</section>
+
+
+
+<!-- PROJECT MODAL -->
+<div class="project-modal" id="projectModal" onclick="closeProject(event)">
+    <div class="project-modal-content">
+        <span class="close-btn" onclick="closeProject(event)">&times;</span>
+
+        <div class="project-modal-body">
+            <img id="projectImage">
+            <div class="project-info">
+                <h2 id="projectTitle"></h2>
+                <p id="projectDescription"></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
